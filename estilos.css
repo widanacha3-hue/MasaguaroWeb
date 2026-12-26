@@ -1,4 +1,4 @@
-/* Los tamaños de letra van en rem: "Ayudas de lectura" (comun.js) solo cambia el de html. */
+/* Los tamaños de letra van en rem: el botón "Tamaño de letra" (comun.js) solo cambia el de html. */
 :root {
   color-scheme: light;
   --monte: #14421a;      /* verde hondo: títulos y botones */
@@ -180,17 +180,15 @@ footer strong { font: 700 1.25rem var(--titulos); color: #fff; }
 footer nav { display: grid; grid-template-columns: auto auto; gap: 0 34px; }
 footer nav a, footer nav a:hover, footer nav a[aria-current] { color: #ffca5e; }
 
-/* Ayudas de lectura. Medidas en px: el panel no crece con la letra y siempre cabe. */
+/* Tamaño de letra. Medidas en px: el panel no crece con la letra y siempre cabe. */
 .ayudas { position: fixed; right: 14px; bottom: 14px; z-index: 4; font-size: 17px; }
 .ayudas summary { display: flex; align-items: center; min-height: 48px; padding: 6px 18px; border-radius: 8px; background: var(--monte); color: #fff; border: 2px solid #fff; font-weight: 600; cursor: pointer; list-style: none; }
 .ayudas summary::-webkit-details-marker { display: none; }
-.ayudas > div { position: absolute; right: 0; bottom: calc(100% + 8px); width: 270px; padding: 16px; background: #fff; border: 2px solid var(--monte); border-radius: 8px; box-shadow: 0 12px 20px rgb(20 66 26 / .2); }
+.ayudas > div { position: absolute; right: 0; bottom: calc(100% + 8px); width: 200px; padding: 16px; background: #fff; border: 2px solid var(--monte); border-radius: 8px; box-shadow: 0 12px 20px rgb(20 66 26 / .2); }
 .ayudas .fila { display: flex; gap: 10px; margin-top: 10px; }
-.ayudas [hidden] { display: none; }
 .ayudas button { flex: 1; min-height: 48px; padding: 6px 10px; border: 2px solid var(--monte); border-radius: 8px; background: #fff; color: var(--monte); font: 600 17px 'DM Sans', system-ui, sans-serif; cursor: pointer; }
 .ayudas button:hover { background: #eef4e6; }
 .ayudas button:disabled { border-color: #b9c2b1; color: #6a7564; cursor: not-allowed; background: #fff; }
-.leyendo { background-color: #ffe9a8; box-shadow: 0 0 0 6px #ffe9a8; }
 footer { padding-bottom: 90px; }
 
 /* Con la letra grande, la marca y el botón de menú conservan su tamaño para no salirse */
