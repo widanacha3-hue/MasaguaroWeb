@@ -3,8 +3,11 @@
 const PAGINAS = [
   { archivo: 'proyecto.html',        nombre: 'El proyecto',      menu: true },
   { archivo: 'historia.html',        nombre: 'Historia',         menu: true },
+  { archivo: 'historia-detallada.html', nombre: 'Historia detallada' },
+  { archivo: 'equipo.html',          nombre: 'Equipo',           menu: true },
   { archivo: 'mini-proyectos.html',  nombre: 'Mini proyectos',   menu: true },
   { archivo: 'voces.html',           nombre: 'Voces del Llano',  menu: true },
+  { archivo: 'galeria.html',         nombre: 'Galería',          menu: true },
   { archivo: 'replicar.html',        nombre: 'Llevarlo a otro colegio' },
   { archivo: 'contacto.html',        nombre: 'Contacto',         menu: true },
 ];
@@ -30,7 +33,7 @@ const PAGINAS = [
   });
 
   document.addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('beforeend', `<footer>
-    <div><strong>Masaguaro</strong><br>Institución Educativa Bonifacio Gutiérrez<br>La Chapa, Hato Corozal, Casanare, Colombia</div>
+    <div><strong>Masaguaro, Llaneridad con Sentido</strong><br>Institución Educativa Bonifacio Gutiérrez<br>La Chapa, Hato Corozal, Casanare, Colombia</div>
     <nav aria-label="Pie de página"><a href="index.html">Inicio</a>${enlaces(PAGINAS)}</nav>
   </footer>`));
 }
