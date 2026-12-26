@@ -1,0 +1,11 @@
+# Nada se publica salvo lo que aparece aquí con "!".
+# Así los documentos, fotos originales y autorizaciones nunca se suben por error.
+/*
+!/.gitignore
+!/*.html
+/plantilla.html
+!/comun.js
+!/estilos.css
+!/logo.png
+!/fuentes/
+!/imagenes/

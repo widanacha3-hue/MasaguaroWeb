@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Masaguaro</title>
+<meta name="description" content="Escríbenos para apoyar o financiar Masaguaro, o para llevar la idea a otro colegio.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="comun.js"></script>
+<noscript><p><a href="index.html">Masaguaro, inicio</a></p></noscript>
+
+<main>
+<section class="banda con-rama">
+  <div class="intro"><h1 class="brocha">Hablemos</h1><p>Puedes ayudar a que Masaguaro siga creciendo, o empezar algo parecido en tu región.</p></div>
+  <ul class="motivos">
+    <li><h2>Donar</h2><p>Equipos, materiales o tu tiempo. Cuéntanos qué quieres aportar y te decimos cómo se aprovecharía.</p><a href="#escribir" data-motivo="Donar">Quiero donar</a></li>
+    <li><h2>Financiar o aliarse</h2><p>Para entidades, fundaciones y empresas que quieran respaldar el proyecto o invitarnos a una convocatoria.</p><a href="#escribir" data-motivo="Financiar o aliarse">Proponer una alianza</a></li>
+    <li><h2>Llevarlo a otro colegio</h2><p>Para docentes que quieran trabajar con la cultura de su propia región. Mira la guía o escríbenos.</p><a href="replicar.html">Ver cómo empezar</a><a href="#escribir" data-motivo="Llevarlo a otro colegio">Quiero replicarlo</a></li>
+  </ul>
+</section>
+
+<section class="banda papel" id="escribir">
+  <div class="dos">
+    <div>
+      <h2 class="brocha ocre">Escríbenos</h2>
+      <p class="nota">El formulario prepara el mensaje en tu aplicación de correo. Esta página no guarda tus datos.</p>
+      <dl class="datos">
+        <div><dt>Correo</dt><!-- Al tener el correo: <a id="correo" href="mailto:CORREO">CORREO</a> -->
+        <dd><span class="pendiente">Por definir</span></dd></div>
+        <div><dt>Dónde estamos</dt><dd>Institución Educativa Bonifacio Gutiérrez, La Chapa, Hato Corozal, Casanare</dd></div>
+      </dl>
+    </div>
+    <form id="formulario">
+      <label for="motivo">Motivo
+        <select id="motivo"><option>Donar</option><option>Financiar o aliarse</option><option>Llevarlo a otro colegio</option><option>Otro</option></select></label>
+      <label for="nombre">Tu nombre<input id="nombre" autocomplete="name" required></label>
+      <label for="lugar">Institución o lugar<input id="lugar" autocomplete="organization"></label>
+      <label for="mensaje">Mensaje<textarea id="mensaje" required></textarea></label>
+      <button class="boton">Preparar correo</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+{
+  const el = id => document.getElementById(id);
+
+  for (const a of document.querySelectorAll("[data-motivo]"))
+    a.addEventListener("click", () => { el("motivo").value = a.dataset.motivo; });
+
+  el("formulario").addEventListener("submit", e => {
+    e.preventDefault();
+    const correo = el("correo");
+    if (!correo) { el("aviso").textContent = "Borrador: falta definir el correo del proyecto."; return; }
+    const asunto = encodeURIComponent("Masaguaro: " + el("motivo").value);
+    const cuerpo = encodeURIComponent(`${el("mensaje").value}\n\n${el("nombre").value}\n${el("lugar").value}`);
+    location.href = `${correo.href}?subject=${asunto}&body=${cuerpo}`;
+    el("aviso").textContent = `Si no se abrió tu correo, escríbenos directamente a ${correo.textContent}.`;
+  });
+}
+</script>
+</main>
+</body>
+</html>
