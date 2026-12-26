@@ -200,7 +200,9 @@ footer { padding-bottom: 90px; }
 .letra-grande header { position: relative; }
 .letra-grande .propositos { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
 @media (max-width: 760px) {
-  .letra-grande .brocha { font-size: 1.45rem; }
+  .letra-grande .portada h1 { font-size: 1.7rem; }
+  .letra-grande .brocha { padding-inline: 26px; font-size: 1.3rem; }
+  .letra-grande .cifras { grid-template-columns: 1fr; }
   .letra-grande footer nav { grid-template-columns: 1fr; }
 }
 
