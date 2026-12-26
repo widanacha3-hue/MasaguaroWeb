@@ -45,12 +45,13 @@
 
 <section class="banda papel">
   <div class="intro"><h2 class="brocha ocre">Dónde estamos</h2><p>Institución Educativa Bonifacio Gutiérrez, corregimiento La Chapa, zona rural de Hato Corozal, Casanare.</p></div>
+  <p>También puedes escribir directamente a <a href="mailto:docenciawildern@gmail.com">docenciawildern@gmail.com</a>.</p>
   <p>¿Eres docente? Mira primero <a href="replicar.html">cómo empezar en tu región</a>.</p>
 </section>
 
 <script>
 {
-  const CORREO = ""; // Escribe aquí el correo del proyecto y el formulario queda funcionando.
+  const CORREO = "docenciawildern@gmail.com"; // El mismo que aparece en "Dónde estamos".
   const el = id => document.getElementById(id);
   const formulario = el("formulario");
 
@@ -70,10 +71,6 @@
   desdeEnlace();
   ajustar();
 
-  if (!CORREO) {
-    formulario.querySelector("button").disabled = true;
-    el("aviso").textContent = "Estamos preparando el correo del proyecto. Muy pronto podrás escribirnos desde aquí.";
-  }
   formulario.addEventListener("submit", e => {
     e.preventDefault();
     const motivo = formulario.querySelector("[name=motivo]:checked").value;
