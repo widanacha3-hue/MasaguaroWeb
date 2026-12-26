@@ -1,4 +1,4 @@
-/* Los tamaños de letra van en rem: así una futura opción de agrandar el texto solo cambia el de html. */
+/* Los tamaños de letra van en rem: "Ayudas de lectura" (comun.js) solo cambia el de html. */
 :root {
   color-scheme: light;
   --monte: #14421a;      /* verde hondo: títulos y botones */
@@ -180,6 +180,30 @@ footer strong { font: 700 1.25rem var(--titulos); color: #fff; }
 footer nav { display: grid; grid-template-columns: auto auto; gap: 0 34px; }
 footer nav a, footer nav a:hover, footer nav a[aria-current] { color: #ffca5e; }
 
+/* Ayudas de lectura. Medidas en px: el panel no crece con la letra y siempre cabe. */
+.ayudas { position: fixed; right: 14px; bottom: 14px; z-index: 4; font-size: 17px; }
+.ayudas summary { display: flex; align-items: center; min-height: 48px; padding: 6px 18px; border-radius: 8px; background: var(--monte); color: #fff; border: 2px solid #fff; font-weight: 600; cursor: pointer; list-style: none; }
+.ayudas summary::-webkit-details-marker { display: none; }
+.ayudas > div { position: absolute; right: 0; bottom: calc(100% + 8px); width: 270px; padding: 16px; background: #fff; border: 2px solid var(--monte); border-radius: 8px; box-shadow: 0 12px 20px rgb(20 66 26 / .2); }
+.ayudas .fila { display: flex; gap: 10px; margin-top: 10px; }
+.ayudas [hidden] { display: none; }
+.ayudas button { flex: 1; min-height: 48px; padding: 6px 10px; border: 2px solid var(--monte); border-radius: 8px; background: #fff; color: var(--monte); font: 600 17px 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.ayudas button:hover { background: #eef4e6; }
+.ayudas button:disabled { border-color: #b9c2b1; color: #6a7564; cursor: not-allowed; background: #fff; }
+.leyendo { background-color: #ffe9a8; box-shadow: 0 0 0 6px #ffe9a8; }
+footer { padding-bottom: 90px; }
+
+/* Con la letra grande, la marca y el botón de menú conservan su tamaño para no salirse */
+.letra-grande .marca { font-size: 22px; }
+.letra-grande .marca small { font-size: 14px; }
+.letra-grande header .abrir-menu { font-size: 17px; }
+.letra-grande header { position: relative; }
+.letra-grande .propositos { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+@media (max-width: 760px) {
+  .letra-grande .brocha { font-size: 1.45rem; }
+  .letra-grande footer nav { grid-template-columns: 1fr; }
+}
+
 /* Menú desplegable en celulares y tabletas angostas */
 @media (max-width: 66em) {
   header { flex-wrap: nowrap; column-gap: 10px; }
@@ -209,6 +233,8 @@ footer nav a, footer nav a:hover, footer nav a[aria-current] { color: #ffca5e; }
   .cierre { padding-bottom: 170px; }
 }
 @media (max-width: 359px) {
+  .letra-grande .marca { font-size: 19px; }
+  .letra-grande .marca small { font-size: 12px; }
   .marca { gap: 6px; font-size: 1.15rem; }
   .marca small { font-size: .72rem; }
   .marca img { width: 38px; height: 38px; }
