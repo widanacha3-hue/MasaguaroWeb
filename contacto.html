@@ -37,8 +37,8 @@
       </div>
     </fieldset>
     <div>
-      <div class="botones"><button class="boton">Continuar en mi correo</button><button type="button" class="enlace" id="copiar">Copiar mensaje</button></div>
-      <p id="aviso" class="ayuda" role="status">Se abrirá tu correo con el mensaje listo. Tú lo revisas y lo envías. Si no usas correo en este equipo, copia el mensaje. Esta página no guarda tus datos.</p>
+      <div class="botones"><button class="boton">Enviar por WhatsApp</button><button type="button" class="enlace" id="correo">Prefiero usar mi correo</button></div>
+      <p id="aviso" class="ayuda" role="status">Se abrirá WhatsApp con el mensaje escrito. Tú lo revisas y lo envías. Esta página no guarda tus datos.</p>
     </div>
   </form>
 </section>
@@ -54,6 +54,7 @@
 <script>
 {
   const CORREO = "docenciawildern@gmail.com"; // El mismo que aparece en "Dónde estamos".
+  const WHATSAPP = "573026548845"; // Con indicativo (57) y sin espacios.
   const el = id => document.getElementById(id);
   const formulario = el("formulario");
 
@@ -73,25 +74,23 @@
   desdeEnlace();
   ajustar();
 
-  const mensaje = () => ({
-    asunto: "Masaguaro: " + formulario.querySelector("[name=motivo]:checked").value,
-    cuerpo: `${el("mensaje").value}\n\n${el("nombre").value}\n${el("lugar").value}`.trim(),
-  });
+  const mensaje = () => {
+    const motivo = formulario.querySelector("[name=motivo]:checked").value;
+    const lugar = el("lugar").value.trim();
+    return {
+      asunto: `Masaguaro: ${motivo}`,
+      cuerpo: `Hola, soy ${el("nombre").value.trim()}${lugar && ` (${lugar})`}.\nMotivo: ${motivo}\n\n${el("mensaje").value.trim()}`,
+    };
+  };
   formulario.addEventListener("submit", e => {
     e.preventDefault();
-    const { asunto, cuerpo } = mensaje();
-    location.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-    el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, usa «Copiar mensaje» y envíalo a ${CORREO}.`;
+    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${mensaje().cuerpo}\n\nEnviado desde la página de Masaguaro`)}`;
   });
-  el("copiar").addEventListener("click", async () => {
+  el("correo").addEventListener("click", () => {
     if (!formulario.reportValidity()) return;
     const { asunto, cuerpo } = mensaje();
-    try {
-      await navigator.clipboard.writeText(`Para: ${CORREO}\nAsunto: ${asunto}\n\n${cuerpo}`);
-      el("aviso").textContent = `Mensaje copiado. Pégalo en un correo para ${CORREO}.`;
-    } catch {
-      el("aviso").textContent = `No se pudo copiar. Escríbenos a ${CORREO}.`;
-    }
+    location.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
   });
 }
 </script>
