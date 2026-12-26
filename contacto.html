@@ -29,11 +29,12 @@
     <fieldset>
       <legend>2. Cuéntanos</legend>
       <label for="mensaje"><span id="pregunta">¿Qué nos quieres contar?</span>
-        <textarea id="mensaje" required aria-describedby="ayuda"></textarea></label>
+        <textarea id="mensaje" required maxlength="600" aria-describedby="ayuda cuenta"></textarea></label>
       <p id="ayuda" class="ayuda">Una pregunta, un saber o una idea.</p>
+      <p id="cuenta" class="ayuda">Máximo 600 caracteres.</p>
       <div class="par">
-        <label for="nombre">Tu nombre<input id="nombre" autocomplete="name" required></label>
-        <label for="lugar">Institución o municipio (opcional)<input id="lugar" autocomplete="organization"></label>
+        <label for="nombre">Tu nombre<input id="nombre" autocomplete="name" required maxlength="60"></label>
+        <label for="lugar">Institución o municipio (opcional)<input id="lugar" autocomplete="organization" maxlength="80"></label>
       </div>
     </fieldset>
     <div>
@@ -70,9 +71,21 @@
     if (m?.name === "motivo") { m.checked = true; ajustar(); }
   };
   formulario.addEventListener("change", ajustar);
-  addEventListener("hashchange", desdeEnlace);
+  addEventListener("hashchange", () => { desdeEnlace(); revisar(); });
   desdeEnlace();
   ajustar();
+
+  // Avisos propios, en español: los del navegador salen en el idioma de cada equipo.
+  const revisar = () => {
+    const nombre = el("nombre").value.trim(), lugar = el("lugar").value.trim(), texto = el("mensaje").value.trim();
+    el("donar").setCustomValidity(formulario.querySelector("[name=motivo]:checked") ? "" : "Elige una de las cuatro opciones.");
+    el("mensaje").setCustomValidity(texto.length >= 10 && /\p{L}{2}/u.test(texto) ? "" : "Cuéntanos un poco más: mínimo 10 caracteres.");
+    el("nombre").setCustomValidity(/^(?=.*\p{L}{2})[\p{L}\p{M} .'’-]+$/u.test(nombre) ? "" : "Escribe tu nombre solo con letras.");
+    el("lugar").setCustomValidity(!lugar || /\p{L}{2}/u.test(lugar) ? "" : "Escribe el nombre de la institución o del municipio.");
+    el("cuenta").textContent = el("mensaje").value ? `Te quedan ${600 - el("mensaje").value.length} caracteres.` : "Máximo 600 caracteres.";
+  };
+  formulario.addEventListener("input", revisar);
+  revisar();
 
   // En celular se abren las aplicaciones; en computador, WhatsApp Web en otra pestaña.
   const enCelular = matchMedia("(pointer: coarse)").matches;
