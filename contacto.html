@@ -99,7 +99,8 @@
       el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
       return;
     }
-    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${CORREO}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`, "_blank", "noopener");
+    // El enlace que Gmail registra en los navegadores para abrir un mailto.
+    window.open(`https://mail.google.com/mail/?extsrc=mailto&url=${encodeURIComponent(otro)}`, "_blank", "noopener");
     el("aviso").innerHTML = 'Gmail se abre en otra pestaña con tu mensaje escrito. ¿Usas otro correo? <a>Ábrelo aquí</a>.';
     el("aviso").querySelector("a").href = otro;
   });
