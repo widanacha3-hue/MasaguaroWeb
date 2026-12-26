@@ -1,7 +1,8 @@
 // Menú y pie de página de todo el sitio. Para agregar una página, añade aquí su línea.
 // menu: true la muestra arriba; todas aparecen en el pie de página.
 const PAGINAS = [
-  { archivo: 'proyecto.html',        nombre: 'El proyecto',      menu: true },
+  { archivo: 'index.html',           nombre: 'Inicio',           menu: true },
+  { archivo: 'proyecto.html',        nombre: 'El proyecto' },
   { archivo: 'historia.html',        nombre: 'Historia',         menu: true },
   { archivo: 'historia-detallada.html', nombre: 'Historia detallada' },
   { archivo: 'equipo.html',          nombre: 'Equipo',           menu: true },
@@ -12,7 +13,7 @@ const PAGINAS = [
   { archivo: 'contacto.html',        nombre: 'Contacto',         menu: true },
 ];
 {
-  const actual = location.pathname.split('/').pop();
+  const actual = location.pathname.split('/').pop() || 'index.html';
   const enlaces = lista => lista.map(p =>
     `<a href="${p.archivo}"${p.archivo === actual ? ' aria-current="page"' : ''}>${p.nombre}</a>`).join('');
 
@@ -34,6 +35,6 @@ const PAGINAS = [
 
   document.addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('beforeend', `<footer>
     <div><strong>Masaguaro, Llaneridad con Sentido</strong><br>Institución Educativa Bonifacio Gutiérrez<br>La Chapa, Hato Corozal, Casanare, Colombia</div>
-    <nav aria-label="Pie de página"><a href="index.html">Inicio</a>${enlaces(PAGINAS)}</nav>
+    <nav aria-label="Pie de página">${enlaces(PAGINAS)}</nav>
   </footer>`));
 }
