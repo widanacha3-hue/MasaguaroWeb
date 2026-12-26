@@ -103,6 +103,9 @@ figcaption { color: var(--suave); font-size: .95rem; margin-top: 8px; }
 .anio li + li { margin-top: .5rem; }
 .anio li::marker { color: var(--hoja); }
 
+/* Mapa de Contacto */
+.mapa { display: block; width: 100%; height: clamp(300px, 60vh, 440px); margin-bottom: 1.2rem; border: 6px solid #fff; border-radius: 12px; background: var(--salvia); }
+
 /* Equipo */
 .equipo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(28px, 6vw, 88px); margin-top: 1.6rem; }
 .equipo + h2 { margin-top: 3.4rem; }
