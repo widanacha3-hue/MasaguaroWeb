@@ -15,52 +15,72 @@
 
 <main>
 <section class="banda con-rama">
-  <div class="intro"><h1 class="brocha">Hablemos</h1><p>Puedes ayudar a que Masaguaro siga creciendo, o empezar algo parecido en tu región.</p></div>
-  <ul class="motivos">
-    <li><h2>Donar</h2><p>Equipos, materiales o tu tiempo. Cuéntanos qué quieres aportar y te decimos cómo se aprovecharía.</p><a href="#escribir" data-motivo="Donar">Quiero donar</a></li>
-    <li><h2>Financiar o aliarse</h2><p>Para entidades, fundaciones y empresas que quieran respaldar el proyecto o invitarnos a una convocatoria.</p><a href="#escribir" data-motivo="Financiar o aliarse">Proponer una alianza</a></li>
-    <li><h2>Llevarlo a otro colegio</h2><p>Para docentes que quieran trabajar con la cultura de su propia región. Mira la guía o escríbenos.</p><a href="replicar.html">Ver cómo empezar</a><a href="#escribir" data-motivo="Llevarlo a otro colegio">Quiero replicarlo</a></li>
-  </ul>
+  <div class="intro"><h1 class="brocha">Súmate a Masaguaro</h1><p>Elige cómo quieres participar y cuéntanos tu idea.</p></div>
+  <form id="formulario">
+    <fieldset>
+      <legend>1. ¿Qué te gustaría hacer?</legend>
+      <div class="opciones">
+        <label><input type="radio" name="motivo" value="Donar" id="donar" required data-pregunta="¿Qué te gustaría donar?" data-ayuda="Equipos, materiales, tiempo o conocimientos."><span><strong>Donar</strong>Equipos, materiales o tu tiempo.</span></label>
+        <label><input type="radio" name="motivo" value="Financiar o hacer una alianza" id="alianza" data-pregunta="¿Qué alianza propones?" data-ayuda="Cuéntanos de tu entidad o de la convocatoria."><span><strong>Financiar o aliarme</strong>Para entidades, fundaciones y empresas.</span></label>
+        <label><input type="radio" name="motivo" value="Llevarlo a otro colegio" id="colegio" data-pregunta="¿Cómo es tu colegio y qué cultura quieren trabajar?" data-ayuda="Dónde queda, qué grados tiene y qué les gustaría empezar."><span><strong>Llevarlo a mi colegio</strong>Para docentes de cualquier región.</span></label>
+        <label><input type="radio" name="motivo" value="Otro tema" id="otro" data-pregunta="¿Qué nos quieres contar?" data-ayuda="Una pregunta, un saber o una idea."><span><strong>Otra cosa</strong>Preguntas, saberes o ideas.</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Cuéntanos</legend>
+      <label for="mensaje"><span id="pregunta">¿Qué nos quieres contar?</span>
+        <textarea id="mensaje" required aria-describedby="ayuda"></textarea></label>
+      <p id="ayuda" class="ayuda">Una pregunta, un saber o una idea.</p>
+      <div class="par">
+        <label for="nombre">Tu nombre<input id="nombre" autocomplete="name" required></label>
+        <label for="lugar">Institución o municipio (opcional)<input id="lugar" autocomplete="organization"></label>
+      </div>
+    </fieldset>
+    <div>
+      <button class="boton">Continuar en mi correo</button>
+      <p id="aviso" class="ayuda" role="status">Se abrirá tu correo con el mensaje listo. Tú lo revisas y lo envías. Esta página no guarda tus datos.</p>
+    </div>
+  </form>
 </section>
 
-<section class="banda papel" id="escribir">
-  <div class="dos">
-    <div>
-      <h2 class="brocha ocre">Escríbenos</h2>
-      <p class="nota">El formulario prepara el mensaje en tu aplicación de correo. Esta página no guarda tus datos.</p>
-      <dl class="datos">
-        <div><dt>Correo</dt><!-- Al tener el correo: <a id="correo" href="mailto:CORREO">CORREO</a> -->
-        <dd><span class="pendiente">Por definir</span></dd></div>
-        <div><dt>Dónde estamos</dt><dd>Institución Educativa Bonifacio Gutiérrez, La Chapa, Hato Corozal, Casanare</dd></div>
-      </dl>
-    </div>
-    <form id="formulario">
-      <label for="motivo">Motivo
-        <select id="motivo"><option>Donar</option><option>Financiar o aliarse</option><option>Llevarlo a otro colegio</option><option>Otro</option></select></label>
-      <label for="nombre">Tu nombre<input id="nombre" autocomplete="name" required></label>
-      <label for="lugar">Institución o lugar<input id="lugar" autocomplete="organization"></label>
-      <label for="mensaje">Mensaje<textarea id="mensaje" required></textarea></label>
-      <button class="boton">Preparar correo</button>
-      <p id="aviso" role="status"></p>
-    </form>
-  </div>
+<section class="banda papel">
+  <div class="intro"><h2 class="brocha ocre">Dónde estamos</h2><p>Institución Educativa Bonifacio Gutiérrez, corregimiento La Chapa, zona rural de Hato Corozal, Casanare.</p></div>
+  <p>¿Eres docente? Mira primero <a href="replicar.html">cómo empezar en tu región</a>.</p>
 </section>
 
 <script>
 {
+  const CORREO = ""; // Escribe aquí el correo del proyecto y el formulario queda funcionando.
   const el = id => document.getElementById(id);
+  const formulario = el("formulario");
 
-  for (const a of document.querySelectorAll("[data-motivo]"))
-    a.addEventListener("click", () => { el("motivo").value = a.dataset.motivo; });
+  // Cada motivo cambia la pregunta del paso 2. Se puede llegar con el motivo elegido: contacto.html#colegio
+  const ajustar = () => {
+    const m = formulario.querySelector("[name=motivo]:checked");
+    if (!m) return;
+    el("pregunta").textContent = m.dataset.pregunta;
+    el("ayuda").textContent = m.dataset.ayuda;
+  };
+  const desdeEnlace = () => {
+    const m = el(location.hash.slice(1));
+    if (m?.name === "motivo") { m.checked = true; ajustar(); }
+  };
+  formulario.addEventListener("change", ajustar);
+  addEventListener("hashchange", desdeEnlace);
+  desdeEnlace();
+  ajustar();
 
-  el("formulario").addEventListener("submit", e => {
+  if (!CORREO) {
+    formulario.querySelector("button").disabled = true;
+    el("aviso").textContent = "Estamos preparando el correo del proyecto. Muy pronto podrás escribirnos desde aquí.";
+  }
+  formulario.addEventListener("submit", e => {
     e.preventDefault();
-    const correo = el("correo");
-    if (!correo) { el("aviso").textContent = "Borrador: falta definir el correo del proyecto."; return; }
-    const asunto = encodeURIComponent("Masaguaro: " + el("motivo").value);
+    const motivo = formulario.querySelector("[name=motivo]:checked").value;
+    const asunto = encodeURIComponent("Masaguaro: " + motivo);
     const cuerpo = encodeURIComponent(`${el("mensaje").value}\n\n${el("nombre").value}\n${el("lugar").value}`);
-    location.href = `${correo.href}?subject=${asunto}&body=${cuerpo}`;
-    el("aviso").textContent = `Si no se abrió tu correo, escríbenos directamente a ${correo.textContent}.`;
+    location.href = `mailto:${CORREO}?subject=${asunto}&body=${cuerpo}`;
+    el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
   });
 }
 </script>
