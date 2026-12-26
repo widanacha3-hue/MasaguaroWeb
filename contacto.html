@@ -74,6 +74,8 @@
   desdeEnlace();
   ajustar();
 
+  // En celular se abren las aplicaciones; en computador, WhatsApp Web y Gmail en otra pestaña.
+  const enCelular = matchMedia("(pointer: coarse)").matches;
   const mensaje = () => {
     const motivo = formulario.querySelector("[name=motivo]:checked").value;
     const lugar = el("lugar").value.trim();
@@ -85,16 +87,21 @@
   formulario.addEventListener("submit", e => {
     e.preventDefault();
     const texto = encodeURIComponent(`${mensaje().cuerpo}\n\nEnviado desde la página de Masaguaro`);
-    // En celular abre la aplicación; en computador, WhatsApp Web sin pasar por la página de descarga.
-    const enCelular = matchMedia("(pointer: coarse)").matches;
     window.open(enCelular ? `https://wa.me/${WHATSAPP}?text=${texto}` : `https://web.whatsapp.com/send?phone=${WHATSAPP}&text=${texto}`, "_blank", "noopener");
     el("aviso").textContent = "WhatsApp se abre en otra pestaña con tu mensaje escrito. Revísalo y toca enviar.";
   });
   el("correo").addEventListener("click", () => {
     if (!formulario.reportValidity()) return;
     const { asunto, cuerpo } = mensaje();
-    location.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-    el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
+    const otro = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    if (enCelular) {
+      location.href = otro;
+      el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
+      return;
+    }
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${CORREO}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`, "_blank", "noopener");
+    el("aviso").innerHTML = 'Gmail se abre en otra pestaña con tu mensaje escrito. ¿Usas otro correo? <a>Ábrelo aquí</a>.';
+    el("aviso").querySelector("a").href = otro;
   });
 }
 </script>
