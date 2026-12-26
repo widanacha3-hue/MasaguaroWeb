@@ -102,7 +102,8 @@
     // En computador no se sabe qué correo usa la persona: se copia el mensaje y ella lo pega donde quiera.
     let copiado = true;
     try { await navigator.clipboard.writeText(cuerpo); } catch { copiado = false; }
-    el("aviso").innerHTML = `${copiado ? "<strong>Mensaje copiado.</strong> Pégalo en un correo para" : "No se pudo copiar el mensaje. Cópialo del formulario y envíalo a"} <strong>${CORREO}</strong>. <a href="https://mail.google.com/" target="_blank" rel="noopener">Abrir Gmail</a> o <a id="programa">abrir el correo de este equipo</a>.`;
+    el("aviso").innerHTML = `${copiado ? "<strong>Mensaje copiado.</strong> Pégalo en un correo para" : "No se pudo copiar el mensaje. Cópialo del formulario y envíalo a"} <strong>${CORREO}</strong>. <a id="gmail" target="_blank" rel="noopener">Abrir Gmail</a> o <a id="programa">abrir el correo de este equipo</a>.`;
+    el("gmail").href = `https://mail.google.com/mail/?extsrc=mailto&url=${encodeURIComponent(otro)}`;
     el("programa").href = otro;
   });
 }
