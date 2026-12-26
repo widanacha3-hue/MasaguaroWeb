@@ -46,7 +46,7 @@
 <section class="banda papel">
   <div class="intro"><h2 class="brocha ocre">Dónde estamos</h2><p>Institución Educativa Bonifacio Gutiérrez, corregimiento La Chapa, zona rural de Hato Corozal, Casanare.</p></div>
   <iframe class="mapa" title="Mapa de Google: Colegio Bonifacio Gutiérrez, La Chapa" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2400!2d-71.5130556!3d5.8952778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e6c3ce62a9e618d%3A0xb74cd0fa42bcd237!2sColegio%20Bonifacio%20Guti%C3%A9rrez!5e1!3m2!1ses!2sco"></iframe>
-  <p><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=5.8952778,-71.5130556">Cómo llegar</a></p>
+  <p><a class="enlace" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=5.8952778,-71.5130556">Cómo llegar</a></p>
   <p>También puedes escribir directamente a <a href="mailto:docenciawildern@gmail.com">docenciawildern@gmail.com</a>.</p>
   <p>¿Eres docente? Mira primero <a href="replicar.html">cómo empezar en tu región</a>.</p>
 </section>
@@ -84,7 +84,11 @@
   };
   formulario.addEventListener("submit", e => {
     e.preventDefault();
-    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${mensaje().cuerpo}\n\nEnviado desde la página de Masaguaro`)}`;
+    const texto = encodeURIComponent(`${mensaje().cuerpo}\n\nEnviado desde la página de Masaguaro`);
+    // En celular abre la aplicación; en computador, WhatsApp Web sin pasar por la página de descarga.
+    const enCelular = matchMedia("(pointer: coarse)").matches;
+    window.open(enCelular ? `https://wa.me/${WHATSAPP}?text=${texto}` : `https://web.whatsapp.com/send?phone=${WHATSAPP}&text=${texto}`, "_blank", "noopener");
+    el("aviso").textContent = "WhatsApp se abre en otra pestaña con tu mensaje escrito. Revísalo y toca enviar.";
   });
   el("correo").addEventListener("click", () => {
     if (!formulario.reportValidity()) return;
