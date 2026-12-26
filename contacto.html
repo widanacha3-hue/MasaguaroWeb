@@ -21,7 +21,7 @@
       <legend>1. ¿Qué te gustaría hacer?</legend>
       <div class="opciones">
         <label><input type="radio" name="motivo" value="Donar" id="donar" required data-pregunta="¿Qué te gustaría donar?" data-ayuda="Equipos, materiales, tiempo o conocimientos."><span><strong>Donar</strong>Equipos, materiales o tu tiempo.</span></label>
-        <label><input type="radio" name="motivo" value="Financiar o hacer una alianza" id="alianza" data-pregunta="¿Qué alianza propones?" data-ayuda="Cuéntanos de tu entidad o de la convocatoria."><span><strong>Financiar o aliarme</strong>Para entidades, fundaciones y empresas.</span></label>
+        <label><input type="radio" name="motivo" value="Hacer una alianza" id="alianza" data-pregunta="¿Qué alianza propones?" data-ayuda="Cuéntanos de tu entidad o de la convocatoria."><span><strong>Hacer una alianza</strong>Entidades, fundaciones y empresas que quieran financiar o apoyar.</span></label>
         <label><input type="radio" name="motivo" value="Llevarlo a otro colegio" id="colegio" data-pregunta="¿Cómo es tu colegio y qué cultura quieren trabajar?" data-ayuda="Dónde queda, qué grados tiene y qué les gustaría empezar."><span><strong>Llevarlo a mi colegio</strong>Para docentes de cualquier región.</span></label>
         <label><input type="radio" name="motivo" value="Otro tema" id="otro" data-pregunta="¿Qué nos quieres contar?" data-ayuda="Una pregunta, un saber o una idea."><span><strong>Otra cosa</strong>Preguntas, saberes o ideas.</span></label>
       </div>
@@ -37,8 +37,8 @@
       </div>
     </fieldset>
     <div>
-      <button class="boton">Continuar en mi correo</button>
-      <p id="aviso" class="ayuda" role="status">Se abrirá tu correo con el mensaje listo. Tú lo revisas y lo envías. Esta página no guarda tus datos.</p>
+      <div class="botones"><button class="boton">Continuar en mi correo</button><button type="button" class="enlace" id="copiar">Copiar mensaje</button></div>
+      <p id="aviso" class="ayuda" role="status">Se abrirá tu correo con el mensaje listo. Tú lo revisas y lo envías. Si no usas correo en este equipo, copia el mensaje. Esta página no guarda tus datos.</p>
     </div>
   </form>
 </section>
@@ -71,13 +71,25 @@
   desdeEnlace();
   ajustar();
 
+  const mensaje = () => ({
+    asunto: "Masaguaro: " + formulario.querySelector("[name=motivo]:checked").value,
+    cuerpo: `${el("mensaje").value}\n\n${el("nombre").value}\n${el("lugar").value}`.trim(),
+  });
   formulario.addEventListener("submit", e => {
     e.preventDefault();
-    const motivo = formulario.querySelector("[name=motivo]:checked").value;
-    const asunto = encodeURIComponent("Masaguaro: " + motivo);
-    const cuerpo = encodeURIComponent(`${el("mensaje").value}\n\n${el("nombre").value}\n${el("lugar").value}`);
-    location.href = `mailto:${CORREO}?subject=${asunto}&body=${cuerpo}`;
-    el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
+    const { asunto, cuerpo } = mensaje();
+    location.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, usa «Copiar mensaje» y envíalo a ${CORREO}.`;
+  });
+  el("copiar").addEventListener("click", async () => {
+    if (!formulario.reportValidity()) return;
+    const { asunto, cuerpo } = mensaje();
+    try {
+      await navigator.clipboard.writeText(`Para: ${CORREO}\nAsunto: ${asunto}\n\n${cuerpo}`);
+      el("aviso").textContent = `Mensaje copiado. Pégalo en un correo para ${CORREO}.`;
+    } catch {
+      el("aviso").textContent = `No se pudo copiar. Escríbenos a ${CORREO}.`;
+    }
   });
 }
 </script>

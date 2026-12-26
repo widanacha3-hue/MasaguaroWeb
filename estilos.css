@@ -22,7 +22,7 @@ h1, h2, h3 { font-family: var(--titulos); font-weight: 700; color: var(--monte);
 h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.05; letter-spacing: -.02em; }
 h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.15; letter-spacing: -.01em; }
 h3 { font-size: 1.35rem; line-height: 1.2; }
-p { max-width: 66ch; }
+p { max-width: 66ch; overflow-wrap: break-word; }
 a { color: var(--hoja); }
 :focus-visible { outline: 3px solid var(--hoja); outline-offset: 3px; }
 
@@ -62,6 +62,7 @@ nav a:hover, nav a[aria-current] { color: var(--hoja); text-decoration: underlin
 .botones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .boton:disabled { background: #e4e8de; border-color: #e4e8de; color: #55604f; cursor: not-allowed; }
 .enlace { display: inline-flex; align-items: center; min-height: 48px; color: var(--monte); font-weight: 600; text-underline-offset: 5px; }
+button.enlace { padding: 0; border: 0; background: none; font: 600 1rem 'DM Sans', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .enlace:hover { text-decoration-thickness: 2px; }
 
 /* Portada */
@@ -182,7 +183,7 @@ footer nav a, footer nav a:hover, footer nav a[aria-current] { color: #ffca5e; }
 
 /* Tamaño de letra. Medidas en px: el panel no crece con la letra y siempre cabe. */
 .ayudas { position: fixed; right: 14px; bottom: 14px; z-index: 4; font-size: 17px; }
-.ayudas summary { display: flex; align-items: center; min-height: 48px; padding: 6px 18px; border-radius: 8px; background: var(--monte); color: #fff; border: 2px solid #fff; font-weight: 600; cursor: pointer; list-style: none; }
+.ayudas summary { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--monte); color: #fff; border: 2px solid #fff; font-weight: 600; cursor: pointer; list-style: none; }
 .ayudas summary::-webkit-details-marker { display: none; }
 .ayudas > div { position: absolute; right: 0; bottom: calc(100% + 8px); width: 200px; padding: 16px; background: #fff; border: 2px solid var(--monte); border-radius: 8px; box-shadow: 0 12px 20px rgb(20 66 26 / .2); }
 .ayudas .fila { display: flex; gap: 10px; margin-top: 10px; }
@@ -200,7 +201,7 @@ footer { padding-bottom: 90px; }
 @media (max-width: 760px) {
   .letra-grande .portada h1 { font-size: 1.7rem; }
   .letra-grande .brocha { padding-inline: 26px; font-size: 1.3rem; }
-  .letra-grande .cifras { grid-template-columns: 1fr; }
+  .letra-grande .opciones, .letra-grande .cifras { grid-template-columns: 1fr; }
   .letra-grande footer nav { grid-template-columns: 1fr; }
 }
 
@@ -225,8 +226,13 @@ footer { padding-bottom: 90px; }
   .camino li::before { top: 2px; left: -13px; }
 }
 @media (max-width: 760px) {
-  .dos, .equipo, .anio, .minis, .logros, .opciones, .par, .pasos, .propositos, .album { grid-template-columns: 1fr; }
+  .dos, .equipo, .anio, .minis, .logros, .par, .pasos, .propositos, .album { grid-template-columns: 1fr; }
   .cifras { grid-template-columns: 1fr 1fr; }
+  /* En celular, solo el título de cada opción: la ayuda del paso 2 la explica */
+  .opciones { gap: 10px; }
+  .opciones label { gap: 10px; padding: 10px 12px; }
+  .opciones span { font-size: 0; }
+  .opciones strong { font-size: 1rem; line-height: 1.25; }
   .brocha { margin-left: -.5rem; padding: 1rem 1.6rem 1.1rem; }
   .con-rama { padding-top: 7.4rem; }
   .portada { padding: 5.5rem 18px 250px; background-size: auto 100%; background-position: 62% bottom; }

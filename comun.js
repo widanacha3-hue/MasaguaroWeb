@@ -68,7 +68,7 @@ const PAGINAS = [
 
   document.addEventListener('DOMContentLoaded', () => {
     document.body.insertAdjacentHTML('beforeend', `<details class="ayudas">
-      <summary>Tamaño de letra</summary>
+      <summary aria-label="Tamaño de letra" title="Tamaño de letra">Aa</summary>
       <div>
         <p id="tamano" role="status"></p>
         <div class="fila"><button type="button" data-letra="-1" aria-label="Letra más pequeña">A−</button><button type="button" data-letra="1" aria-label="Letra más grande">A+</button></div>
