@@ -74,7 +74,7 @@
   desdeEnlace();
   ajustar();
 
-  // En celular se abren las aplicaciones; en computador, WhatsApp Web y Gmail en otra pestaña.
+  // En celular se abren las aplicaciones; en computador, WhatsApp Web en otra pestaña.
   const enCelular = matchMedia("(pointer: coarse)").matches;
   const mensaje = () => {
     const motivo = formulario.querySelector("[name=motivo]:checked").value;
@@ -90,7 +90,7 @@
     window.open(enCelular ? `https://wa.me/${WHATSAPP}?text=${texto}` : `https://web.whatsapp.com/send?phone=${WHATSAPP}&text=${texto}`, "_blank", "noopener");
     el("aviso").textContent = "WhatsApp se abre en otra pestaña con tu mensaje escrito. Revísalo y toca enviar.";
   });
-  el("correo").addEventListener("click", () => {
+  el("correo").addEventListener("click", async () => {
     if (!formulario.reportValidity()) return;
     const { asunto, cuerpo } = mensaje();
     const otro = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
@@ -99,10 +99,11 @@
       el("aviso").textContent = `Revisa tu correo y envía el mensaje. Si no se abrió, escribe a ${CORREO}.`;
       return;
     }
-    // El enlace que Gmail registra en los navegadores para abrir un mailto.
-    window.open(`https://mail.google.com/mail/?extsrc=mailto&url=${encodeURIComponent(otro)}`, "_blank", "noopener");
-    el("aviso").innerHTML = 'Gmail se abre en otra pestaña con tu mensaje escrito. ¿Usas otro correo? <a>Ábrelo aquí</a>.';
-    el("aviso").querySelector("a").href = otro;
+    // En computador no se sabe qué correo usa la persona: se copia el mensaje y ella lo pega donde quiera.
+    let copiado = true;
+    try { await navigator.clipboard.writeText(cuerpo); } catch { copiado = false; }
+    el("aviso").innerHTML = `${copiado ? "<strong>Mensaje copiado.</strong> Pégalo en un correo para" : "No se pudo copiar el mensaje. Cópialo del formulario y envíalo a"} <strong>${CORREO}</strong>. <a href="https://mail.google.com/" target="_blank" rel="noopener">Abrir Gmail</a> o <a id="programa">abrir el correo de este equipo</a>.`;
+    el("programa").href = otro;
   });
 }
 </script>
